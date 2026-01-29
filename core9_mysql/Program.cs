@@ -5,12 +5,10 @@ using Microsoft.IdentityModel.Tokens;
 using core9_mysql.Helpers;
 using core9_mysql.Services;
 using Asp.Versioning;
-
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Swashbuckle.AspNetCore;
 using Microsoft.OpenApi;
-
+using QuestPDF.Infrastructure;
+QuestPDF.Settings.License = LicenseType.Community;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,10 +25,6 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IJWTTokenServices, JWTServiceManage>();
 
-// 3. Controller & Versioning Configuration
-// builder.Services.AddControllersWithViews();
-// builder.Services.AddControllers(); 
-// builder.Services.AddApiVersioning(); 
 var apiVersioningBuilder = builder.Services.AddApiVersioning(options => {
     options.ReportApiVersions = true;
     options.AssumeDefaultVersionWhenUnspecified = true;
@@ -59,22 +53,6 @@ builder.Services.AddSwaggerGen(c =>
         Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\""
     });
 
-    // c.AddSecurityRequirement(new OpenApiSecurityRequirement
-    // {
-    //     {
-    //         new OpenApiSecurityScheme
-    //         {
-    //             Reference = new OpenApiReference // If using older Swashbuckle
-    //             {
-    //                 Type = ReferenceType.SecurityScheme,
-    //                 Id = "Bearer"
-    //             }
-    //         },
-    //         Array.Empty<string>() // <-- Fixes string[] conversion error
-    //     }
-    // });
-    // // Support for multiversion grouping
-    // c.TagActionsBy(api => api.GroupName ?? throw new InvalidOperationException("Unable to determine tag for endpoint."));
     c.DocInclusionPredicate((name, api) => true);        
 });
 
@@ -94,7 +72,19 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 builder.Services.AddRazorPages();
-builder.Services.AddCors();
+// builder.Services.AddCors();
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .WithMethods("GET", "POST","DELETE","PATCH","POST","OPTIONS")
+              .WithExposedHeaders("Content-Disposition")
+              .SetPreflightMaxAge(TimeSpan.FromMinutes(10));
+    });
+});
+
 
 var app = builder.Build();
 
@@ -110,8 +100,11 @@ else
 {
     app.UseHsts();
 }
+// Enable serving files from wwwroot
+app.UseStaticFiles(); 
 
 app.UseHttpsRedirection();
+app.UseRouting();
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin());
 app.UseAuthentication();
 app.UseAuthorization();

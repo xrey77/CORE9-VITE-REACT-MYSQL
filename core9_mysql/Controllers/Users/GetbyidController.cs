@@ -10,7 +10,7 @@ namespace core9_mysql.Controllers.Users;
 [ApiExplorerSettings(GroupName = "Retrieve User ID")]
 [Authorize]    
 [ApiController]
-[Route("api/[controller]/{id}")]
+[Route("[controller]")]
 public class GetbyidController : ControllerBase {
         private IUserService _userService;
         private IMapper _mapper;
@@ -27,7 +27,7 @@ public class GetbyidController : ControllerBase {
             _env = env;        
         }  
 
-        [HttpGet]
+        [HttpGet("/api/getuserbyid/{id}")]
         public IActionResult getByuserid(int id) {
             try {
                 var user = _userService.GetById(id);

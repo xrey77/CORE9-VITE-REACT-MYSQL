@@ -38,7 +38,7 @@ public class UpdatePasswordController : ControllerBase {
         _env = env;        
     }  
 
-        [HttpPatch("/api/updatepassword/{id}")]        
+        [HttpPatch("/api/changepassword/{id}")]        
         public IActionResult updateUserPassword(int id, [FromBody]UserPasswordUpdate model) {
             var user = _mapper.Map<User>(model);
             user.Id = id;

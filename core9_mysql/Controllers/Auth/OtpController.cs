@@ -34,10 +34,10 @@ public class OtpController : ControllerBase {
         _env = env;        
     }  
 
-    [HttpPost("/api/validateotp")]
-    public IActionResult validateOTP(OtpModel model) {
+    [HttpPatch("/api/mfa/verifytotp/{id}")]
+    public IActionResult validateOTP(int id, OtpModel model) {
         try {
-            var user = _userService.GetById(model.Id);
+            var user = _userService.GetById(id);
             if (user != null) {
                 var secret = user.Secretkey;
                 var otp = model.Otp;
@@ -45,7 +45,9 @@ public class OtpController : ControllerBase {
                 bool isValid = twoFactor.ValidateTwoFactorPIN(secret, otp , false);
                 if (isValid)
                 {
-                    return Ok(new { message = "OTP code has been validated successfully, pls. wait.", username=user.UserName});
+                    return Ok(new { 
+                        username = user.UserName,
+                        message = "OTP code has been validated successfully, pls. wait."});
                 } 
             }
             return NotFound(new {message = "Invalid OTP Code, please try again." });

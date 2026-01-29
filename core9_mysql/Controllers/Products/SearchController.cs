@@ -35,17 +35,21 @@ public class SearchController : ControllerBase {
         _env = env;        
     }  
 
-    [HttpGet("/api/searchproducts/{page}/{key}")]
+    [HttpGet("/api/products/search/{page}/{key}")]
     public IActionResult SearchProducts(int page, string key) {
         try {                
             int totalpage = _productService.TotPageSearch(page, key);
             var products = _productService.SearchAll(page, key);
-            if (products != null) {
-                var model = _mapper.Map<IList<ProductModel>>(products);
-                return Ok(new {totpage = totalpage, page = page, products=model});
-            } else {
+
+            if (products == null || !products.Any()) {
                 return NotFound(new { message="No Data found."});
             }
+
+            var model = _mapper.Map<IList<ProductModel>>(products);
+            return Ok(new {totpage = totalpage, page = page, products=model});
+
+
+            
         } catch(AppException ex) {
             return BadRequest(new {modelessage = ex.Message});
         }

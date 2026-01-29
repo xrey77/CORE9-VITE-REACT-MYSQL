@@ -17,7 +17,7 @@ namespace core9_mysql.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.14")
+                .HasAnnotation("ProductVersion", "9.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
@@ -45,7 +45,7 @@ namespace core9_mysql.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AlertStocks")
+                    b.Property<int>("AlertStocks")
                         .HasColumnType("int")
                         .HasColumnName("alertstocks");
 
@@ -64,7 +64,7 @@ namespace core9_mysql.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlComputedColumn(b.Property<DateTime>("CreatedAt"));
 
-                    b.Property<int?>("CriticalStocks")
+                    b.Property<int>("CriticalStocks")
                         .HasColumnType("int")
                         .HasColumnName("criticalstocks");
 
@@ -113,13 +113,32 @@ namespace core9_mysql.Migrations
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("varchar(20)")
                         .HasColumnName("name");
 
                     b.HasKey("Id");
 
                     b.ToTable("roles");
+                });
+
+            modelBuilder.Entity("core9_mysql.Entities.Sale", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("sales");
                 });
 
             modelBuilder.Entity("core9_mysql.Entities.User", b =>

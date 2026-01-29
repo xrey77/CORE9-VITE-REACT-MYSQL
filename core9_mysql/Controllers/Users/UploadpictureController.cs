@@ -11,7 +11,7 @@ namespace core9_mysql.Controllers.Users;
 [ApiExplorerSettings(GroupName = "Upload User Image")]
 [Authorize]
 [ApiController]
-[Route("api/[controller]")]
+[Route("[controller]")]
 [System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class UploadpictureController : ControllerBase {
 
@@ -38,26 +38,26 @@ public class UploadpictureController : ControllerBase {
         _logger = logger;
         _env = env;        
     }  
-        [HttpPost]
-        public IActionResult uploadPicture([FromForm]UploadfileModel model) {
-                if (model.Profilepic.FileName != null)
+        [HttpPatch("/api/uploadpicture/{id}")]
+        public IActionResult uploadPicture(int id, [FromForm]UploadfileModel model) {
+                if (model.Userpic.FileName != null)
                 {
                     try
                     {
-                        string ext= Path.GetExtension(model.Profilepic.FileName);
+                        string ext= Path.GetExtension(model.Userpic.FileName);
 
                         var folderName = Path.Combine("wwwroot", "users/");
                         var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
-                        var newFilename = pathToSave + "00" + model.Id + "." + ext;
+                        var newFilename = pathToSave + "00" + id.ToString() + "." + ext;
 
-                        using var image = SixLabors.ImageSharp.Image.Load(model.Profilepic.OpenReadStream());
+                        using var image = Image.Load(model.Userpic.OpenReadStream());
                         image.Mutate(x => x.Resize(100, 100));
                         image.Save(newFilename);
-                        string file = "00"+model.Id.ToString()+"." + ext;
-                        if (model.Profilepic is not null)   
+                        string file = "00"+id.ToString()+"." + ext;
+                        if (model.Userpic is not null)   
                         {
-                            _userService.UpdatePicture(model.Id, file);                            
+                            _userService.UpdatePicture(id, file);                            
                         }
                         return Ok(new { 
                             message = "Your Profile Picture has been changed successfully.",

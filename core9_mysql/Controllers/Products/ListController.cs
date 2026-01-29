@@ -31,13 +31,14 @@ public class ListController : ControllerBase {
         _env = env;        
     }  
 
-    [HttpGet("/api/listproducts/{page}")]
+    [HttpGet("/api/products/list/{page}")]
     public IActionResult ListProducts(int page) {
         try {                
             int totalpage = _productService.TotPage();
             var products = _productService.ListAll(page);
+            var totrecs = _productService.TotRecords();
             var model = _mapper.Map<IList<ProductModel>>(products);
-            return Ok(new {totpage = totalpage, page = page, products=model});
+            return Ok(new {totpage = totalpage, page = page, totalrecs = totrecs, products=model});
         } catch(AppException ex) {
             return BadRequest(new {message = ex.Message});
         }

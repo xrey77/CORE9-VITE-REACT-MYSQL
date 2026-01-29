@@ -2,6 +2,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
 using core9_mysql.Entities;
 using core9_mysql.Helpers;
+using core9_mysql.Models;
 
 namespace core9_mysql.Services;
 
@@ -10,12 +11,17 @@ public interface IProductService {
     IEnumerable<Product> SearchAll(int pg, string key);
     IEnumerable<Product> Dataset();
     int TotPageSearch(int pg, string key);
+    int TotRecords();
     int TotPage();
     void CreateProduct(Product prod);
     void ProductUpdate(Product prod);
     void ProductDelete(int id);
     void UpdateProdPicture(int id, string file);
-    Product GetProductById(int id);
+    Product GetProductById(int id);    
+    Task<IEnumerable<SaleSummaryDto>> SalesDataAsync();       
+    Task<IEnumerable<Product>> PdfDataAsync();       
+
+
 }
 
 public class ProductService : IProductService
@@ -35,6 +41,12 @@ public class ProductService : IProductService
             var totrecs = _context.Products.Count();
             int totpage = (int)Math.Ceiling((float)(totrecs) / perpage);
             return totpage;
+        }
+
+        public int TotRecords()
+        {
+            var totrecs = _context.Products.Count();
+            return totrecs;        
         }
 
         public IEnumerable<Product> ListAll(int pg)
@@ -161,4 +173,26 @@ public class ProductService : IProductService
                 }
                 return prod;
         }
+
+
+        public async Task<IEnumerable<SaleSummaryDto>> SalesDataAsync()
+        {
+            var salesData = await _context.Sales
+                .GroupBy(s => s.Date.Month)
+                .Select(g => new SaleSummaryDto
+                { 
+                    Month = g.Key, 
+                    Total = Convert.ToDouble(g.Sum(s => s.Amount)) 
+                })
+                .OrderBy(x => x.Month)
+                .ToListAsync();
+
+            return salesData;
+        }
+       public async Task<IEnumerable<Product>> PdfDataAsync()
+        {
+            var products = await _context.Products.ToListAsync();
+            return products;
+        }
+
 }

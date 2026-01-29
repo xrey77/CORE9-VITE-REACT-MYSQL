@@ -37,14 +37,14 @@ public class ActivatemfaController : ControllerBase {
         _env = env;        
     }  
 
-    [HttpPut("/api/enablemfa/{id}")]
+    [HttpPatch("/api/mfa/activate/{id}")]
     public IActionResult EnableMFA(int id, MfaModel model) {
         if (model.Twofactorenabled == true) {
             var user = _userService.GetById(id);
-            if(user != null) {
+            if(user is not null) {
                 // REMOVED: QRCode qrimageurl = new QRCode(); // This was causing the error
                 
-                var fullname = user.FirstName + " " + user.LastName;
+                var fullname = "Barclays Bank";
                 TwoFactorAuthenticator twoFactor = new TwoFactorAuthenticator();
                 
                 // GenerateSetupCode returns a SetupCode object containing everything you need
@@ -57,7 +57,7 @@ public class ActivatemfaController : ControllerBase {
                 
                 return Ok(new {
                     message = "Multi-Factor Authenticator has been enabled.",
-                    qrcode = imageUrl 
+                    qrcodeurl = imageUrl 
                 });
             } else {
                 return NotFound(new { message = "User not found." });
