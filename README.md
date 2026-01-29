@@ -20,10 +20,10 @@ Features :
 4. Product Listings and Pagination
 5. User Account Activation via Email
 6. Swagger RESTful API Documentation, https://localhost:5201/swagger/index.html
-
+7. Products Report - PDF
+8. Annual Sales Chart
 
 If you want to test, do the following:
 1. Setup MySql Server 9.6.0
 2. Change Username and Password in appsettings.json, MySql connection settings
-3. Run, dotnet ef migrations add InitialIdentitySchema and dotnet ef database update# CORE9-VITE-REACT-MYSQL
-# CORE9-VITE-REACT-MYSQL
+3. Run, dotnet ef migrations add InitialIdentitySchema and dotnet ef database 
