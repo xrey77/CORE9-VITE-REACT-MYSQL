@@ -1,0 +1,6 @@
+@core10_mysql_HostAddress = http://localhost:5201
+
+GET {{core10_mysql_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
