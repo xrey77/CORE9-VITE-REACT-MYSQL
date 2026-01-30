@@ -72,7 +72,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 builder.Services.AddRazorPages();
-// builder.Services.AddCors();
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>

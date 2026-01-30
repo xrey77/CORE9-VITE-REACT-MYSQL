@@ -4,7 +4,7 @@ SPA - Single Page Application
 Requirements:
 1. Knowledge in C#, @vue/cli 5.0.8 and typescript
 2. Node 24.13.0 and NPM 11.16.2
-3. Vite / React
+3. Vite v7.3.1 / React v19.2.4
 4. Dotnet Core v8.0.204 CLI
 5. MySql 9.6.0 Server Docker Container
 6. Bootstrap 5.3.7 and JQuery

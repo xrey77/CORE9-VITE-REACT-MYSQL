@@ -28,7 +28,7 @@ public class SalesChartController : ControllerBase {
             _env = env;        
         }  
 
-        [HttpGet("/chart")]
+        [HttpGet("/sales/chart")]
         public async Task<IActionResult> SalesChartReport() 
         {
             var sales = await _productService.SalesDataAsync();
@@ -37,8 +37,6 @@ public class SalesChartController : ControllerBase {
             
             byte[] pdfBytes = document.GeneratePdf();
             
-            // string fileName = $"SalesChartReport_{DateTime.Now.Ticks}.pdf";
-            // return File(pdfBytes, "application/pdf", fileName);                 
             var reportId = DateTime.Now.Ticks; 
             return File(pdfBytes, "application/pdf", $"SalesChartReport_{reportId}.pdf");            
         }
